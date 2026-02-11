@@ -19,12 +19,12 @@ class FirstJoinListener : Listener {
             return
         }
 
-        if (!event.player.hasPlayedBefore()) {
+        if (event.player.hasPlayedBefore()) {
             return
         }
         
         TorosamyCoreAPI.runCommands(event.player, ConfigUtil.mainConfig.firstJoin.actions)
-
+        
         if(!ConfigUtil.mainConfig.firstJoin.welcomeReward.enabled) return
         
         WelcomeRewardTask.start(event.player)

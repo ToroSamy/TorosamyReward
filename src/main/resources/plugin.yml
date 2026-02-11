@@ -1,5 +1,5 @@
 name: TorosamyReward
-version: '1.0-SNAPSHOT'
+version: '2.0-SNAPSHOT'
 main: net.torosamy.torosamyReward.TorosamyReward
 api-version: '1.13'
 authors: [ Torosamy,yweiyang ]

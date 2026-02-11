@@ -2,7 +2,7 @@ package net.torosamy.torosamyReward.listener;
 
 import net.torosamy.torosamyCore.utils.MessageUtil
 import net.torosamy.torosamyReward.api.RewardAPI
-import net.torosamy.torosamyReward.pojo.SelectInventoryHolder
+import net.torosamy.torosamyReward.pojo.box.RewardBoxMenuHolder
 import net.torosamy.torosamyReward.utils.ConfigUtil
 import org.bukkit.entity.HumanEntity
 import org.bukkit.entity.Player
@@ -16,7 +16,7 @@ class RewardBoxListener : Listener {
     public fun clickGUI(event: InventoryClickEvent) {
         val inventory = event.view.topInventory
 
-        if (!SelectInventoryHolder.isHolder(inventory)) {
+        if (!RewardBoxMenuHolder.isHolder(inventory)) {
             return
         }
         event.isCancelled = true;
@@ -41,13 +41,13 @@ class RewardBoxListener : Listener {
         }
 
         if (!selectInventory.canSelect) {
-            player.sendMessage(MessageUtil.format(ConfigUtil.langConfig.boxCountInsufficient))
+            player.sendMessage(MessageUtil.format(ConfigUtil.langConfig.openCountInsufficient))
             player.closeInventory()
             return
         }
 
         val errorSize = selectInventory.selectItems.size
-        val rightSize = selectInventory.rewardBox.counts
+        val rightSize = selectInventory.rewardBox.getCounts()
 
         if(errorSize != rightSize) {
             player.sendMessage(MessageUtil.format(ConfigUtil.langConfig.selectAmountError)
@@ -65,7 +65,7 @@ class RewardBoxListener : Listener {
     public fun closeGUI(event: InventoryCloseEvent) {
         val inventory = event.view.topInventory
 
-        if (!SelectInventoryHolder.isHolder(inventory)) {
+        if (!RewardBoxMenuHolder.isHolder(inventory)) {
             return
         }
 

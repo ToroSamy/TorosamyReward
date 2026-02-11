@@ -1,10 +1,16 @@
 package net.torosamy.torosamyReward.api
 
+import net.torosamy.torosamyCore.TorosamyCore
 import net.torosamy.torosamyCore.api.TorosamyCoreAPI
 import net.torosamy.torosamyCore.config.ConfigFile
+import net.torosamy.torosamyCore.inventory.MenuBlockerHolder
 import net.torosamy.torosamyCore.utils.MessageUtil
 import net.torosamy.torosamyReward.TorosamyReward
 import net.torosamy.torosamyReward.pojo.*
+import net.torosamy.torosamyReward.pojo.box.RewardBox
+import net.torosamy.torosamyReward.pojo.box.RewardBoxInventory
+import net.torosamy.torosamyReward.pojo.box.RewardBoxMenuHolder
+import net.torosamy.torosamyReward.pojo.kit.RewardKit
 import net.torosamy.torosamyReward.utils.ConfigUtil
 import org.bukkit.Bukkit
 import org.bukkit.Material
@@ -14,28 +20,32 @@ import org.bukkit.inventory.ItemStack
 import java.io.File
 
 object RewardAPI {
-    private val selectInventories: HashMap<String, SelectInventory> = HashMap()
+    private val selectInventories: HashMap<String, RewardBoxInventory> = HashMap()
 
     private val timeCommands = HashMap<String, TimeCommand>()
 
     private val rewardBoxes = HashMap<String, RewardBox>()
+    
+    private val rewardKits = HashMap<String, RewardKit>()
     
     private val oreActionRewards = HashMap<String, ActionReward>()
     
     private val cropsActionRewards = HashMap<String, ActionReward>()
     
     private val entityActionRewards = HashMap<String, ActionReward>()
+    
+    public var REWARD_INVENTORY_DEFAULT_ITEM: ItemStack = ItemStack(Material.GRAY_STAINED_GLASS_PANE)
 
-    public var REWARD_BOX_DEFAULT_ITEM: ItemStack = ItemStack(Material.GRAY_STAINED_GLASS_PANE)
+    public var REWARD_INVENTORY_SELECT_ITEMS: ItemStack = ItemStack(Material.LIME_WOOL)
+    
 
-    public var REWARD_BOX_SELECT_ITEMS: ItemStack = ItemStack(Material.LIME_WOOL)
 
     fun openSelectInventory(player: Player, box: RewardBox) {
-        val selectInventory = SelectInventory(player, box)
+        val rewardBoxInventory = RewardBoxInventory(player, box)
 
-        selectInventories[player.name] = selectInventory
+        selectInventories[player.name] = rewardBoxInventory
 
-        selectInventory.open()
+        rewardBoxInventory.open()
     }
 
     fun loadActionReward() {
@@ -111,17 +121,53 @@ object RewardAPI {
 
         rewardBoxes.forEach{(name, box)->
             val config = box.generateConfig()
-            val file = File(folder, name + ".yml")
+            val file = File(folder, "$name.yml")
             config.save(file)
         }
     }
 
-    fun getSelectInventory(playerName: String): SelectInventory? {
+    fun getSelectInventory(playerName: String): RewardBoxInventory? {
         return selectInventories[playerName]
     }
 
     fun closeSelectInventory(player: Player) {
         selectInventories.remove(player.name)
+    }
+
+    fun getKits(name: String): RewardKit? {
+        return rewardKits[name]
+    }
+    
+    fun getKitNames(): List<String> {
+        return rewardKits.keys.toList()
+    }
+
+    fun loadRewardKits() {
+        rewardKits.clear()
+
+        TorosamyCoreAPI.getConfigs(TorosamyReward.plugin, listOf("reward-kit")).values.forEach{
+            val kit = RewardKit.generateInstance(it)
+
+            if (kit != null) {
+                rewardKits[kit.getName()] = kit
+            }
+        }
+
+        Bukkit.getConsoleSender().sendMessage(MessageUtil.format(ConfigUtil.langConfig.loadKitMessage.replace("%amount%", rewardKits.size.toString())))
+    }
+
+    fun saveRewardKits() {
+        val folder = File(TorosamyReward.plugin.dataFolder, "reward-kit")
+
+        if (!folder.exists()) {
+            folder.mkdirs()
+        }
+
+        rewardKits.forEach{(name, box)->
+            val config = box.generateConfig()
+            val file = File(folder, "$name.yml")
+            config.save(file)
+        }
     }
 
     fun loadRewardBoxes() {
@@ -130,10 +176,10 @@ object RewardAPI {
         val config = ConfigFile(TorosamyReward.plugin, "config.yml").config
 
         val defaultItemSection = config.getConfigurationSection("reward-box-default-item")
-        REWARD_BOX_DEFAULT_ITEM = TorosamyCoreAPI.generateItem(defaultItemSection)
+        REWARD_INVENTORY_DEFAULT_ITEM = TorosamyCoreAPI.generateItem(defaultItemSection)
 
         val selectItemSection = config.getConfigurationSection("reward-box-select-items")
-        REWARD_BOX_SELECT_ITEMS = TorosamyCoreAPI.generateItem(selectItemSection)
+        REWARD_INVENTORY_SELECT_ITEMS = TorosamyCoreAPI.generateItem(selectItemSection)
 
         rewardBoxes.clear()
 
@@ -141,7 +187,7 @@ object RewardAPI {
             val rewardBox = RewardBox.generateInstance(it)
 
             if (rewardBox != null) {
-                rewardBoxes[rewardBox.name] = rewardBox
+                rewardBoxes[rewardBox.getName()] = rewardBox
             }
         }
 
@@ -152,19 +198,21 @@ object RewardAPI {
         return rewardBoxes[boxName]
     }
 
-    fun generateEmptyRewardBox(): Inventory {
-        val displayInv = Bukkit.createInventory(
-            SelectInventoryHolder.SELECT_INVENTORY_HOLDER,
-            54,
-            MessageUtil.format(ConfigUtil.langConfig.viewTitle)
-        )
+    fun generateEmptyRewardInventory(isBox: Boolean): Inventory {
+        val holder = if (isBox)
+            RewardBoxMenuHolder.SELECT_INVENTORY_HOLDER else
+            MenuBlockerHolder.INVENTORY_BLOCKER_HOLDER
+        
+        val displayInv = Bukkit.createInventory(holder, 54, MessageUtil.format(ConfigUtil.langConfig.viewTitle))
 
-        ConfigUtil.mainConfig.rewardBoxDefaultItem.slots.forEach {
-            displayInv.setItem(it, REWARD_BOX_DEFAULT_ITEM)
+        ConfigUtil.mainConfig.rewardInventoryDefaultItem.slots.forEach {
+            displayInv.setItem(it, REWARD_INVENTORY_DEFAULT_ITEM)
         }
-
-        displayInv.setItem(53, REWARD_BOX_SELECT_ITEMS)
-
+        
+        if (isBox) {
+            displayInv.setItem(53, REWARD_INVENTORY_SELECT_ITEMS)
+        }
+        
         return displayInv
     }
 

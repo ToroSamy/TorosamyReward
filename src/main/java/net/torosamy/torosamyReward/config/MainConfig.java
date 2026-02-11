@@ -18,8 +18,8 @@ public class MainConfig implements IConfigManage {
             public List<String> keys;
         }
     }
-    public RewardBoxDefaultItem rewardBoxDefaultItem = new RewardBoxDefaultItem();
-    public class RewardBoxDefaultItem implements IConfigManage {
+    public RewardInventoryDefaultItem rewardInventoryDefaultItem = new RewardInventoryDefaultItem();
+    public class RewardInventoryDefaultItem implements IConfigManage {
         public List<Integer> slots;
     }
 

@@ -24,7 +24,7 @@ reward-box-select-items:
     - "HIDE_ATTRIBUTES"
     - "HIDE_ENCHANTS"
 
-reward-box-default-item:
+reward-inventory-default-item:
   display: "&e装饰线"
   material: GRAY_STAINED_GLASS_PANE
   lore: []

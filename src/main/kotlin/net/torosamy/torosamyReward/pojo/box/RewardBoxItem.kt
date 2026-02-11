@@ -1,10 +1,9 @@
-package net.torosamy.torosamyReward.pojo
+package net.torosamy.torosamyReward.pojo.box
 
 import net.torosamy.torosamyCore.api.TorosamyCoreAPI
 import net.torosamy.torosamyReward.utils.ConfigUtil
 import org.bukkit.configuration.ConfigurationSection
 import org.bukkit.entity.Player
-import org.bukkit.inventory.Inventory
 import org.bukkit.inventory.ItemStack
 
 class RewardBoxItem {
@@ -64,7 +63,7 @@ class RewardBoxItem {
 
             val slot = config.getInt("slot", -1)
             
-            if (slot < 0 || slot > 53 || ConfigUtil.mainConfig.rewardBoxDefaultItem.slots.contains(slot)) {
+            if (slot < 0 || slot > 53 || ConfigUtil.mainConfig.rewardInventoryDefaultItem.slots.contains(slot)) {
                 return null
             }
 

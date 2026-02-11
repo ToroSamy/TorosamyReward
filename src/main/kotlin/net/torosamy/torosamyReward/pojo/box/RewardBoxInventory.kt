@@ -1,12 +1,11 @@
-package net.torosamy.torosamyReward.pojo
+package net.torosamy.torosamyReward.pojo.box
 
-import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer
 import net.torosamy.torosamyCore.api.TorosamyCoreAPI
 import net.torosamy.torosamyCore.utils.MessageUtil
 import org.bukkit.entity.Player
 import org.bukkit.inventory.Inventory
 
-class SelectInventory {
+class RewardBoxInventory {
     val player: Player
 
     val inventory: Inventory
@@ -35,7 +34,7 @@ class SelectInventory {
     }
     
     public fun checkSelectAmount(): Boolean {
-        return selectItems.size == rewardBox.counts
+        return selectItems.size == rewardBox.getCounts()
     }
     
     public fun reward() {
@@ -66,7 +65,7 @@ class SelectInventory {
     }
     
     public fun updateSelect(slot: Int): Boolean {
-        val item = rewardBox.items[slot] ?: return false
+        val item = rewardBox.getItem(slot) ?: return false
 
         if (selectItems.contains(item.getSlot())) {
             selectItems.remove(item.getSlot())

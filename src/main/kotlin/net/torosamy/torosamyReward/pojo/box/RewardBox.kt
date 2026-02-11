@@ -1,4 +1,4 @@
-package net.torosamy.torosamyReward.pojo
+package net.torosamy.torosamyReward.pojo.box
 
 import net.torosamy.torosamyCore.utils.MessageUtil
 import net.torosamy.torosamyReward.api.RewardAPI
@@ -11,37 +11,24 @@ import org.bukkit.inventory.Inventory
 import org.bukkit.inventory.ItemStack
 
 class RewardBox {
-    companion object {
-        fun generateInstance(config: ConfigurationSection?): RewardBox? {
-            if (config == null) {
-                return null
-            }
+    private val name: String
 
-            val name = config.getString("name", null) ?: return null
-            
-            val counts = config.getInt("counts", 0)
-            
-            if (counts < 1 || counts > 54) return null
-        
-            return RewardBox(name, counts, config)
-        }
-    }
-
-    val name: String
-
-    val items = HashMap<Int, RewardBoxItem>()
+    private val items = HashMap<Int, RewardBoxItem>()
 
     private val players: HashMap<String, Int> = HashMap()
-    
-    val counts: Int
 
-    val inventory: Inventory
+    private val counts: Int
+
+    private val permission: String
+
+    private val inventory: Inventory
     
     public fun generateConfig(): YamlConfiguration {
         val config = YamlConfiguration()
         
         config.set("name", name)
         config.set("counts", counts)
+        config.set("permission", permission)
         items.values.forEach{
             config.set("items." + it.getName(), it.getConfig())
         }
@@ -54,13 +41,10 @@ class RewardBox {
         return config
     }
     
-//    public fun getSlots(): List<Int> {
-//        return items.keys.toList()
-//    }
     
     public fun cloneInventory(): Inventory {
         val newInventory = Bukkit.createInventory(
-            SelectInventoryHolder.SELECT_INVENTORY_HOLDER,
+            RewardBoxMenuHolder.SELECT_INVENTORY_HOLDER,
             54,
             MessageUtil.format(ConfigUtil.langConfig.viewTitle)
         )
@@ -78,8 +62,9 @@ class RewardBox {
     private constructor(name: String, counts: Int, config: ConfigurationSection) {
         this.name = name
         this.counts = counts
+        this.permission = config.getString("permission", null) ?: ""
         
-        val inventory: Inventory = RewardAPI.generateEmptyRewardBox()
+        val inventory: Inventory = RewardAPI.generateEmptyRewardInventory(true)
         
         val itemsSection = config.getConfigurationSection("items")
         
@@ -114,21 +99,49 @@ class RewardBox {
     }
 
     fun reduceCounts(playerName: String, counts: Int) {
-        players.put(
-            playerName,
-            players.getOrDefault(playerName, 0) - counts
-        )
+        players[playerName] = players.getOrDefault(playerName, 0) - counts
     }
 
+    fun getItem(slot: Int): RewardBoxItem? {
+        return this.items[slot]
+    }
+    
     fun getCounts(playerName: String?): Int {
         return players.getOrDefault(playerName, 0)
     }
 
-    fun addCounts(player: Player, counts: Int) {
-        val playerName = player.name
-        players.put(
-            playerName,
-            players.getOrDefault(playerName, 0) + counts
-        )
+    fun getCounts(): Int {
+        return this.counts
+    }
+    
+    fun getName(): String {
+        return this.name
+    }
+
+    fun addCounts(player: Player, counts: Int, force: Boolean): Boolean {
+        if (!force && this.permission.isNotEmpty() && !player.hasPermission(this.permission)) {
+            return false
+        }
+        
+        players[player.name] = players.getOrDefault(player.name, 0) + counts
+        
+        return true
+    }
+
+
+    companion object {
+        fun generateInstance(config: ConfigurationSection?): RewardBox? {
+            if (config == null) {
+                return null
+            }
+
+            val name = config.getString("name", null) ?: return null
+
+            val counts = config.getInt("counts", 0)
+
+            if (counts < 1 || counts > 54) return null
+
+            return RewardBox(name, counts, config)
+        }
     }
 }

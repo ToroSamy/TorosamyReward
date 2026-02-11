@@ -1,14 +1,14 @@
-package net.torosamy.torosamyReward.pojo
+package net.torosamy.torosamyReward.pojo.box
 
 import org.bukkit.inventory.Inventory
 import org.bukkit.inventory.InventoryHolder
 
-class SelectInventoryHolder: InventoryHolder {
+class RewardBoxMenuHolder: InventoryHolder {
     companion object {
-        public val SELECT_INVENTORY_HOLDER = SelectInventoryHolder()
+        public val SELECT_INVENTORY_HOLDER = RewardBoxMenuHolder()
         
         public fun isHolder(inventory: Inventory): Boolean {
-            return inventory.holder is SelectInventoryHolder
+            return inventory.holder is RewardBoxMenuHolder
         }
     }
     
