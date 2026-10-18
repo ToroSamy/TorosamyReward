@@ -43,7 +43,7 @@ class ActionRewardListener : Listener {
                 return
             }
             
-            val tool = event.player.equipment.itemInMainHand
+            val tool = event.player.inventory.itemInMainHand
             
             if (tool.containsEnchantment(Enchantment.SILK_TOUCH)) {
                 return
