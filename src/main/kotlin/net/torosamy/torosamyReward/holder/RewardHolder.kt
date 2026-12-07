@@ -1,8 +1,11 @@
 package net.torosamy.torosamyReward.holder
 
 import me.clip.placeholderapi.expansion.PlaceholderExpansion
+import net.torosamy.torosamyCore.menu.MenuHolder
 import net.torosamy.torosamyReward.TorosamyReward
 import net.torosamy.torosamyReward.api.RewardAPI
+import net.torosamy.torosamyReward.pojo.box.RewardBox
+import net.torosamy.torosamyReward.pojo.kit.RewardKit
 import org.bukkit.OfflinePlayer
 import org.bukkit.entity.Player
 
@@ -27,13 +30,13 @@ class RewardHolder : PlaceholderExpansion() {
         }
         
         if ("box" == split[0]) {
-            val rewardBox = RewardAPI.getRewardBox(split[1]) ?: return "0"
+            val rewardBox = MenuHolder.getMenu(split[1], RewardBox::class.java) ?: return "0"
 
             return rewardBox.getCounts(player.name).toString()
         }
 
         if ("kit" == split[0]) {
-            val kit = RewardAPI.getKits(split[1]) ?: return "0"
+            val kit = MenuHolder.getMenu(split[1], RewardKit::class.java) ?: return "0"
 
             return kit.getCounts(player.name).toString()
         }

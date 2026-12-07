@@ -28,6 +28,6 @@ class TimeCommandTask : BukkitRunnable {
         
         counts = 0
         
-        TorosamyCoreAPI.runCommands(player, timeCommand.commands, timeCommand.denyCommands)
+        TorosamyCoreAPI.runScripts(player, timeCommand.commands, timeCommand.denyCommands)
     }
 }

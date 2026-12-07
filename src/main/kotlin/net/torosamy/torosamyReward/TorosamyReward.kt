@@ -2,6 +2,9 @@ package net.torosamy.torosamyReward
 
 import net.torosamy.torosamyCore.utils.MessageUtil
 import net.torosamy.torosamyReward.api.RewardAPI
+import net.torosamy.torosamyReward.api.RewardAPI.loadCropsActionReward
+import net.torosamy.torosamyReward.api.RewardAPI.loadEntityActionReward
+import net.torosamy.torosamyReward.api.RewardAPI.loadOreActionReward
 import net.torosamy.torosamyReward.holder.RewardHolder
 import net.torosamy.torosamyReward.utils.ConfigUtil
 import net.torosamy.torosamyReward.utils.ListenerUtil
@@ -18,10 +21,14 @@ class TorosamyReward : JavaPlugin() {
         ConfigUtil.reloadConfig()
         CommandUtil.registerCommand()
         ListenerUtil.registerListener()
+
         RewardAPI.loadTimeCommands()
         RewardAPI.loadRewardBoxes()
         RewardAPI.loadRewardKits()
-        RewardAPI.loadActionReward()
+
+        loadCropsActionReward()
+        loadOreActionReward()
+        loadEntityActionReward()
         RewardHolder().register()
 
         Bukkit.getConsoleSender().sendMessage(MessageUtil.format("&b[服务器娘]&a插件 &eTorosamyReward &a成功开启喵~"))
@@ -29,7 +36,6 @@ class TorosamyReward : JavaPlugin() {
     }
 
     override fun onDisable() {
-        ConfigUtil.saveConfig()
         RewardAPI.saveRewardBoxes()
         RewardAPI.saveRewardKits()
         Bukkit.getConsoleSender().sendMessage(MessageUtil.format("&b[服务器娘]&c插件 &eTorosamyReward &c成功关闭喵~"))

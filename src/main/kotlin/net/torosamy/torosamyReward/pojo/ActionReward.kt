@@ -3,11 +3,11 @@ package net.torosamy.torosamyReward.pojo
 import org.bukkit.configuration.ConfigurationSection
 
 class ActionReward {
-    val commands: ArrayList<String> = arrayListOf()
+    val commands = ArrayList<String>()
     
-    val denyCommands: HashMap<String, List<String>> = hashMapOf()
+    val denyCommands = HashMap<String, List<String>>()
     
-    val enableWorld: ArrayList<String> = arrayListOf()
+    val enableWorld = ArrayList<String>()
     
     public constructor(config: ConfigurationSection?) {
         if (config == null) {

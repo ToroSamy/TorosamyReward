@@ -1,63 +1,66 @@
 first-join:
   enabled: true
-  #[console] [allMessage] [message] [player]
-  actions: []
+  actions:
+    - '[console] ti give 主菜单 %player_name% 1'
+    - '[console] ti give 蛋挞 %player_name% 1'
+    - '[console] ti give 薯条 %player_name% 1'
+    - '[console] ti give 烤玉米 %player_name% 1'
+    - '[console] ti give 汉堡 %player_name% 1'
+    - '[console] ti give 上校鸡块 %player_name% 1'
+    - '[console] ti give 百事可乐 %player_name% 1'
+    - '[console] give %player_name% iron_pickaxe 1'
+    - '[console] give %player_name% iron_axe 1'
+    - '[console] give %player_name% iron_shovel 1'
+    - '[console] give %player_name% iron_sword 1'
+    - '[console] give %player_name% bread 16'
   welcome-reward:
-    enabled: true
-    #新玩家进服，其他玩家在多少时间内欢迎才可获得奖励
+    enabled: false
+    # 新玩家进服，其他玩家在多少时间内欢迎才可获得奖励
     time: 30
-    #[console] [allMessage] [message] [player]
-    actions: []
-    #欢迎关键词，包含这些就可以获得奖励
+    # [console] [allMessage] [message] [player]
+    actions:
+      - '[console] eco give %player_name% 3000'
+    # 欢迎关键词，包含这些就可以获得奖励
     keys:
-      - "欢迎"
+      - 欢迎
 time-command:
   enabled: true
 
 reward-box-select-items:
   display: "&a点击结束选择"
   material: NETHER_STAR
-  lore: []
-  enchantment:
-    - DURABILITY:1
-  item-flag-list:
-    - "HIDE_ATTRIBUTES"
-    - "HIDE_ENCHANTS"
+  hide-enchantment-glint-override: true
 
-reward-inventory-default-item:
-  display: "&e装饰线"
-  material: GRAY_STAINED_GLASS_PANE
-  lore: []
-  enchantment:
-    - DURABILITY:1
-  item-flag-list:
-    - "HIDE_ATTRIBUTES"
-    - "HIDE_ENCHANTS"
-  slots:
-    - 0
-    - 9
-    - 18
-    - 27
-    - 36
-    - 45
-    - 8
-    - 17
-    - 26
-    - 35
-    - 44
-    - 45
-    - 46
-    - 47
-    - 48
-    - 49
-    - 50
-    - 51
-    - 52
-    - 53
-    - 1
-    - 2
-    - 3
-    - 4
-    - 5
-    - 6
-    - 7
+reward-kit-claim-items:
+  display: "&a点击领取"
+  material: NETHER_STAR
+  hide-enchantment-glint-override: true
+
+fill-item-slots:
+  - 0
+  - 9
+  - 18
+  - 27
+  - 36
+  - 45
+  - 8
+  - 17
+  - 26
+  - 35
+  - 44
+  - 45
+  - 46
+  - 47
+  - 48
+  - 49
+  - 50
+  - 51
+  - 52
+  - 53
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7

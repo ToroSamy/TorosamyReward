@@ -23,7 +23,7 @@ class FirstJoinListener : Listener {
             return
         }
         
-        TorosamyCoreAPI.runCommands(event.player, ConfigUtil.mainConfig.firstJoin.actions)
+        TorosamyCoreAPI.runScripts(event.player, ConfigUtil.mainConfig.firstJoin.actions)
         
         if(!ConfigUtil.mainConfig.firstJoin.welcomeReward.enabled) return
         

@@ -33,7 +33,7 @@ class ActionRewardListener : Listener {
                 return
             }
             
-            TorosamyCoreAPI.runCommands(event.player, actionReward.commands, actionReward.denyCommands)
+            TorosamyCoreAPI.runScripts(event.player, actionReward.commands, actionReward.denyCommands)
         }
         
         if (block.type.name.contains("_ORE")) {
@@ -49,7 +49,7 @@ class ActionRewardListener : Listener {
                 return
             }
             
-            TorosamyCoreAPI.runCommands(event.player, actionReward.commands, actionReward.denyCommands)
+            TorosamyCoreAPI.runScripts(event.player, actionReward.commands, actionReward.denyCommands)
         }
     }
     
@@ -63,6 +63,6 @@ class ActionRewardListener : Listener {
             return
         }
         
-        TorosamyCoreAPI.runCommands(killer, actionReward.commands, actionReward.denyCommands)
+        TorosamyCoreAPI.runScripts(killer, actionReward.commands, actionReward.denyCommands)
     }
 }

@@ -1,0 +1,40 @@
+name: normal_daliy
+display-name: '&8每日礼包'
+permission: ''
+items:
+  IRON_INGOT:
+    material: IRON_INGOT
+    slot: 10
+    commands:
+      - '[console] give %player_name% IRON_INGOT 1 false'
+
+  EXPERIENCE_BOTTLE:
+    material: EXPERIENCE_BOTTLE
+    amount: 3
+    slot: 11
+    commands:
+      - '[console] give %player_name% EXPERIENCE_BOTTLE 3 false'
+
+  BREAD:
+    material: BREAD
+    amount: 5
+    slot: 12
+    commands:
+      - '[console] give %player_name% BREAD 5 false'
+
+  money:
+    material: GOLD_INGOT
+    display: §e88积分
+    slot: 13
+    commands:
+      - '[console] eco give %player_name% 88 true false'
+players:
+  - yweiyang:29
+commands:
+  - '[message] &b[服务器娘]&a成功领取 &e普通每日&a 礼包'
+fail-commands:
+  - '[message] &b[服务器娘]&c没有足够的次数领取 &e普通每月&c 礼包'
+
+deny-commands: []
+
+

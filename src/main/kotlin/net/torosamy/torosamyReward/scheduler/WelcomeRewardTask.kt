@@ -25,7 +25,7 @@ class WelcomeRewardTask(private val player: Player) : BukkitRunnable() {
         }
         
         public fun reward(player: Player) {
-            TorosamyCoreAPI.runCommands(player, ConfigUtil.mainConfig.firstJoin.welcomeReward.actions)
+            TorosamyCoreAPI.runScripts(player, ConfigUtil.mainConfig.firstJoin.welcomeReward.actions)
             refuseRewardList.add(player.name)
         }
         
