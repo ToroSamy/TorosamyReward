@@ -56,12 +56,14 @@ class RewardKit : MenuHolder {
         for (it in itemListSection.getKeys(false)) {
             val itemSection = itemListSection.getConfigurationSection(it) ?: continue
 
-            val customItem = CustomItem(itemSection, it)
-
-            if(!itemSection.getBoolean("ignore", false)) {
-                items.add(customItem)
+            if(itemSection.getBoolean("ignore", false)) {
+                val item = TorosamyCoreAPI.generateItem(itemSection)
+                addItem(item, itemSection)
+                continue
             }
 
+            val customItem = CustomItem(itemSection, it)
+            items.add(customItem)
             inventory.setItem(customItem.slot, customItem.getItem())
         }
 
@@ -127,11 +129,20 @@ class RewardKit : MenuHolder {
     override fun handleClick(event: InventoryClickEvent?, player: Player?) {
         if (event == null || player == null) return
 
-        if (event.slot != 53) {
+        if (event.slot == 53) {
+            claim(player)
+            player.closeInventory()
             return
         }
 
-        claim(player)
-        player.closeInventory()
+        if (event.isRightClick) {
+            runRightScript(player, event.slot)
+            return
+        }
+
+        if (event.isLeftClick) {
+            runLeftScript(player, event.slot)
+            return
+        }
     }
 }

@@ -1,5 +1,6 @@
 package net.torosamy.torosamyReward.pojo.box
 
+import net.torosamy.torosamyCore.api.TorosamyCoreAPI
 import net.torosamy.torosamyCore.menu.MenuHolder
 import net.torosamy.torosamyReward.pojo.CustomItem
 import net.torosamy.torosamyReward.utils.ConfigUtil
@@ -39,12 +40,17 @@ class RewardBox : MenuHolder{
 
         for (it in itemListSection.getKeys(false)) {
             val itemSection = itemListSection.getConfigurationSection(it) ?: continue
+
+            if(itemSection.getBoolean("ignore", false)) {
+                val item = TorosamyCoreAPI.generateItem(itemSection)
+                addItem(item, itemSection)
+                continue
+            }
+
             val customItem = CustomItem(itemSection, it)
 
-            if(!itemSection.getBoolean("ignore", false)) {
-                items[customItem.slot] = customItem
-            }
-            
+            items[customItem.slot] = customItem
+
             inventory.setItem(customItem.slot, customItem.getItem())
         }
         register(false)

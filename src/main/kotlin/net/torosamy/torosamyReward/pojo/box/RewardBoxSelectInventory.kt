@@ -42,13 +42,24 @@ class RewardBoxSelectInventory : MenuHolder {
             if (selectItems.contains(slot)) {
                 setGlint(slot, false)
                 selectItems.remove(slot)
+                return
             }
 
             if (rewardBox.contains(slot)) {
                 setGlint(slot, true)
                 selectItems.add(slot)
+                return
             }
 
+            if (event.isLeftClick) {
+                rewardBox.runLeftScript(player, slot)
+                return
+            }
+
+            if (event.isRightClick) {
+                rewardBox.runRightScript(player, slot)
+                return
+            }
             return
         }
 
