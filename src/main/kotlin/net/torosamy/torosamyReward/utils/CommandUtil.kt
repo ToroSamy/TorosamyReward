@@ -8,7 +8,7 @@ import net.torosamy.torosamyReward.commands.BoxCommands
 import net.torosamy.torosamyReward.commands.KitCommands
 
 object CommandUtil {
-    private val commanderManager: CommandManager = CommandManager(TorosamyReward.plugin)
+    private val commanderManager: CommandManager = CommandManager(TorosamyReward.getInstance())
 
     val ADMIN_COMMANDS: AdminCommands = AdminCommands()
     val BOX_COMMANDS: BoxCommands = BoxCommands()

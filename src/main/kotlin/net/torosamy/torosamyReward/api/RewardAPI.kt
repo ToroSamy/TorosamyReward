@@ -25,7 +25,7 @@ object RewardAPI {
     fun loadRewardKits() {
         MenuHolder.clearMenus(RewardKit::class.java)
 
-        TorosamyCoreAPI.getConfigs(TorosamyReward.plugin, listOf("reward-kit")).values.forEach{
+        TorosamyCoreAPI.getConfigs(TorosamyReward.getInstance(), listOf("reward-kit")).values.forEach{
             it ?: return@forEach
 
             val name = it.getString("name", null) ?: return@forEach
@@ -42,7 +42,7 @@ object RewardAPI {
     }
 
     fun saveRewardKits() {
-        val folder = File(TorosamyReward.plugin.dataFolder, "reward-kit")
+        val folder = File(TorosamyReward.getInstance().dataFolder, "reward-kit")
 
         if (!folder.exists() && !folder.mkdirs()) {
             return
@@ -57,7 +57,7 @@ object RewardAPI {
     fun loadRewardBoxes() {
         MenuHolder.clearMenus(RewardBox::class.java)
 
-        TorosamyCoreAPI.getConfigs(TorosamyReward.plugin, listOf("reward-box")).values.forEach{
+        TorosamyCoreAPI.getConfigs(TorosamyReward.getInstance(), listOf("reward-box")).values.forEach{
             it ?: return@forEach
 
             val name = it.getString("name", null) ?: return@forEach
@@ -78,7 +78,7 @@ object RewardAPI {
     }
 
     fun saveRewardBoxes() {
-        val folder = File(TorosamyReward.plugin.dataFolder, "reward-box")
+        val folder = File(TorosamyReward.getInstance().dataFolder, "reward-box")
 
         if (!folder.exists() && !folder.mkdirs()) {
             return
@@ -98,20 +98,14 @@ object RewardAPI {
         
         timeCommands.clear()
         
-        TorosamyCoreAPI.getConfigs(TorosamyReward.plugin, listOf("time-command")).values.forEach{config->
+        TorosamyCoreAPI.getConfigs(TorosamyReward.getInstance(), listOf("time-command")).values.forEach{config->
             config.getKeys(false).forEach {
-                val section = config.getConfigurationSection(it)
-                val timeCommand = TimeCommand.generateInstance(it, section)
-                if (timeCommand != null) {
-                    timeCommands[it] = timeCommand
+                val section = config.getConfigurationSection(it) ?: return@forEach
 
-                    for (player in Bukkit.getOnlinePlayers()) {
-                        timeCommand.start(player)
-                    }
-                }
+                timeCommands[it] = TimeCommand(section, it)
             }
         }
-        Bukkit.getConsoleSender().sendMessage(MessageUtil.format(ConfigUtil.langConfig.loadTimeCommandMessage.replace("%amount%", timeCommands.size.toString())))
+        Bukkit.getConsoleSender().sendMessage(MessageUtil.component(ConfigUtil.langConfig.loadTimeCommandMessage.replace("%amount%", timeCommands.size.toString())))
     }
 
     fun cancelTimeCommands() {
@@ -147,7 +141,7 @@ object RewardAPI {
     fun loadEntityActionReward() {
         entityActionRewards.clear()
 
-        val configFile = ConfigFile(TorosamyReward.plugin, "action-reward.yml")
+        val configFile = ConfigFile(TorosamyReward.getInstance(), "action-reward.yml")
 
         val config = configFile.config ?: return
 
@@ -161,7 +155,7 @@ object RewardAPI {
     fun loadCropsActionReward() {
         cropsActionRewards.clear()
 
-        val configFile = ConfigFile(TorosamyReward.plugin, "action-reward.yml")
+        val configFile = ConfigFile(TorosamyReward.getInstance(), "action-reward.yml")
 
         val config = configFile.config ?: return
 
@@ -175,7 +169,7 @@ object RewardAPI {
     fun loadOreActionReward() {
         oreActionRewards.clear()
 
-        val configFile = ConfigFile(TorosamyReward.plugin, "action-reward.yml")
+        val configFile = ConfigFile(TorosamyReward.getInstance(), "action-reward.yml")
 
         val config = configFile.config ?: return
 

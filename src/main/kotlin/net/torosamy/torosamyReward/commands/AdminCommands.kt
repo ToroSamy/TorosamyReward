@@ -26,7 +26,7 @@ class AdminCommands {
         loadOreActionReward()
         loadEntityActionReward()
 
-        sender.sendMessage(MessageUtil.format(ConfigUtil.langConfig.reloadMessage))
+        sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.reloadMessage))
     }
 
     @Command(value = "reward save")

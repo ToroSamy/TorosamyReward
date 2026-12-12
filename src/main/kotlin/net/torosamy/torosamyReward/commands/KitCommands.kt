@@ -31,7 +31,7 @@ class KitCommands {
         val kit = MenuHolder.getMenu(kitName, RewardKit::class.java)
 
         if (kit == null) {
-            player.sendMessage(MessageUtil.format(ConfigUtil.langConfig.kitNotFound))
+            player.sendMessage(MessageUtil.component(ConfigUtil.langConfig.kitNotFound))
             return
         }
 
@@ -78,7 +78,7 @@ class KitCommands {
         val kit = MenuHolder.getMenu(kitName, RewardKit::class.java)
 
         if (kit == null) {
-            commandSender.sendMessage(MessageUtil.format(ConfigUtil.langConfig.kitNotFound))
+            commandSender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.kitNotFound))
             return
         }
 

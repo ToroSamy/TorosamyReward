@@ -27,7 +27,7 @@ class BoxCommands {
         val box = MenuHolder.getMenu(boxName, RewardBox::class.java)
 
         if (box == null) {
-            commandSender.sendMessage(MessageUtil.format(ConfigUtil.langConfig.boxNotFound))
+            commandSender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.boxNotFound))
             return
         }
 

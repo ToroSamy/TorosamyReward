@@ -13,7 +13,12 @@ import org.bukkit.Bukkit
 import org.bukkit.plugin.java.JavaPlugin
 
 class TorosamyReward : JavaPlugin() {
-    companion object{lateinit var plugin: TorosamyReward }
+    companion object{
+        private lateinit var plugin: TorosamyReward
+        private val placeholder = RewardHolder()
+        fun getInstance(): TorosamyReward = plugin
+    }
+
     override fun onEnable() {
         plugin = this
     
@@ -29,16 +34,19 @@ class TorosamyReward : JavaPlugin() {
         loadCropsActionReward()
         loadOreActionReward()
         loadEntityActionReward()
-        RewardHolder().register()
+        placeholder.register()
 
-        Bukkit.getConsoleSender().sendMessage(MessageUtil.format("&b[服务器娘]&a插件 &eTorosamyReward &a成功开启喵~"))
-        Bukkit.getConsoleSender().sendMessage(MessageUtil.format("&b[服务器娘]&a作者 &eTorosamy|yweiyang"))
+        Bukkit.getConsoleSender().sendMessage(MessageUtil.component("&b[服务器娘]&a插件 &eTorosamyReward &a成功开启喵~"))
+        Bukkit.getConsoleSender().sendMessage(MessageUtil.component("&b[服务器娘]&a作者 &eTorosamy|yweiyang"))
     }
 
     override fun onDisable() {
         RewardAPI.saveRewardBoxes()
         RewardAPI.saveRewardKits()
-        Bukkit.getConsoleSender().sendMessage(MessageUtil.format("&b[服务器娘]&c插件 &eTorosamyReward &c成功关闭喵~"))
-        Bukkit.getConsoleSender().sendMessage(MessageUtil.format("&b[服务器娘]&c作者 &eTorosamy|yweiyang"))
+
+        placeholder.unregister()
+
+        Bukkit.getConsoleSender().sendMessage(MessageUtil.component("&b[服务器娘]&c插件 &eTorosamyReward &c成功关闭喵~"))
+        Bukkit.getConsoleSender().sendMessage(MessageUtil.component("&b[服务器娘]&c作者 &eTorosamy|yweiyang"))
     }
 }

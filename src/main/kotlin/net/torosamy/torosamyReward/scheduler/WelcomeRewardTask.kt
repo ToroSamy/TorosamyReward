@@ -16,29 +16,29 @@ class WelcomeRewardTask(private val player: Player) : BukkitRunnable() {
         
         private var task: BukkitTask? = null
 
-        public fun isValid(): Boolean {
+        fun isValid(): Boolean {
             return valid
         }
         
-        public fun canReward(playerName: String): Boolean {
+        fun canReward(playerName: String): Boolean {
             return refuseRewardList.contains(playerName)
         }
         
-        public fun reward(player: Player) {
+        fun reward(player: Player) {
             TorosamyCoreAPI.runScripts(player, ConfigUtil.mainConfig.firstJoin.welcomeReward.actions)
             refuseRewardList.add(player.name)
         }
         
-        public fun start(player: Player) {
+        fun start(player: Player) {
             this.refuseRewardList.add(player.name)
             this.task = WelcomeRewardTask(player)
-                .runTaskTimerAsynchronously(TorosamyReward.plugin,0,20L)
+                .runTaskTimerAsynchronously(TorosamyReward.getInstance(),0,20L)
         }
     }
 
     private var remainTime: Int = ConfigUtil.mainConfig.firstJoin.welcomeReward.time
     
-    public fun init() {
+    fun init() {
         valid = false
         this.cancel()
         refuseRewardList.clear()

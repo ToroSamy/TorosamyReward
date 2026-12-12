@@ -1,16 +1,14 @@
 package net.torosamy.torosamyReward.pojo.kit
 
-import io.papermc.paper.registry.data.dialog.body.DialogBody.item
 import net.torosamy.torosamyCore.api.TorosamyCoreAPI
 import net.torosamy.torosamyCore.menu.MenuHolder
-import net.torosamy.torosamyReward.api.RewardAPI
 import net.torosamy.torosamyReward.pojo.CustomItem
 import net.torosamy.torosamyReward.utils.ConfigUtil
 import org.bukkit.configuration.ConfigurationSection
 import org.bukkit.configuration.file.YamlConfiguration
 import org.bukkit.entity.Player
 import org.bukkit.event.inventory.InventoryClickEvent
-import org.bukkit.inventory.Inventory
+import org.bukkit.event.inventory.InventoryCloseEvent
 import java.io.File
 
 class RewardKit : MenuHolder {
@@ -126,9 +124,7 @@ class RewardKit : MenuHolder {
         config.save(file)
     }
 
-    override fun handleClick(event: InventoryClickEvent?, player: Player?) {
-        if (event == null || player == null) return
-
+    override fun handleClick(event: InventoryClickEvent, player: Player) {
         if (event.slot == 53) {
             claim(player)
             player.closeInventory()
@@ -144,5 +140,8 @@ class RewardKit : MenuHolder {
             runLeftScript(player, event.slot)
             return
         }
+    }
+    override fun handleCloseGUI(event: InventoryCloseEvent, player: Player) {
+        return
     }
 }

@@ -19,7 +19,7 @@ class RewardHolder : PlaceholderExpansion() {
     }
 
     override fun getVersion(): String {
-        return TorosamyReward.plugin.description.version
+        return TorosamyReward.getInstance().description.version
     }
 
     override fun onRequest(player: OfflinePlayer, params: String): String? {

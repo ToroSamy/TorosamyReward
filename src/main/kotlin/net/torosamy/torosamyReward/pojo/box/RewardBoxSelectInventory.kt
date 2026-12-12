@@ -5,6 +5,7 @@ import net.torosamy.torosamyCore.utils.MessageUtil
 import net.torosamy.torosamyReward.utils.ConfigUtil
 import org.bukkit.entity.Player
 import org.bukkit.event.inventory.InventoryClickEvent
+import org.bukkit.event.inventory.InventoryCloseEvent
 import org.bukkit.inventory.ItemStack
 
 class RewardBoxSelectInventory : MenuHolder {
@@ -27,11 +28,9 @@ class RewardBoxSelectInventory : MenuHolder {
     }
     
 
-    override fun handleClick(event: InventoryClickEvent?, player: Player?) {
-        if (event == null || player == null) return
-
+    override fun handleClick(event: InventoryClickEvent, player: Player) {
         if (rewardBox.getCounts(player.name) < 1) {
-            player.sendMessage(MessageUtil.format(ConfigUtil.langConfig.openCountInsufficient))
+            player.sendMessage(MessageUtil.component(ConfigUtil.langConfig.openCountInsufficient))
             player.closeInventory()
             return
         }
@@ -77,6 +76,10 @@ class RewardBoxSelectInventory : MenuHolder {
 
         player.sendMessage(MessageUtil.component(message))
         player.closeInventory()
+        return
+    }
+
+    override fun handleCloseGUI(event: InventoryCloseEvent, player: Player) {
         return
     }
 

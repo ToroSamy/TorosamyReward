@@ -10,13 +10,13 @@ import net.torosamy.torosamyReward.config.MainConfig
 object ConfigUtil {
     private val configs: ArrayList<Config> = ArrayList()
 
-    public var mainConfig: MainConfig = MainConfig()
-    public var langConfig: LangConfig = LangConfig()
+    val mainConfig: MainConfig = MainConfig()
+    val langConfig: LangConfig = LangConfig()
 
     fun initConfig() {
         configs.clear()
-        configs.add(Config(mainConfig, ConfigFile(TorosamyReward.plugin,"config.yml")))
-        configs.add(Config(langConfig, ConfigFile(TorosamyReward.plugin,"lang.yml")))
+        configs.add(Config(mainConfig, ConfigFile(TorosamyReward.getInstance(),"config.yml")))
+        configs.add(Config(langConfig, ConfigFile(TorosamyReward.getInstance(),"lang.yml")))
     }
 
     fun reloadConfig() {

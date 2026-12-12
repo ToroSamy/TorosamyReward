@@ -13,8 +13,8 @@ object ListenerUtil {
     val actionRewardListener = ActionRewardListener()
 
     fun registerListener() {
-        TorosamyReward.plugin.server.pluginManager.registerEvents(actionRewardListener, TorosamyReward.plugin)
-        TorosamyReward.plugin.server.pluginManager.registerEvents(firstJoinListener, TorosamyReward.plugin)
-        TorosamyReward.plugin.server.pluginManager.registerEvents(timeCommandListener, TorosamyReward.plugin)
+        TorosamyReward.getInstance().server.pluginManager.registerEvents(actionRewardListener, TorosamyReward.getInstance())
+        TorosamyReward.getInstance().server.pluginManager.registerEvents(firstJoinListener, TorosamyReward.getInstance())
+        TorosamyReward.getInstance().server.pluginManager.registerEvents(timeCommandListener, TorosamyReward.getInstance())
    }
 }
