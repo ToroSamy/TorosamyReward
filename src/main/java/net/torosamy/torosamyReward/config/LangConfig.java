@@ -10,10 +10,7 @@ public class LangConfig implements IConfigManage {
     public String loadTimeCommandMessage;
     public String loadKitMessage;
     public String loadBoxMessage;
-    public String selectAmountError;
-    public String selfError;
-    public String playerNotFound;
-    public String amountError;
+    public String invalidSelectAmount;
     public String openCountInsufficient;
     public String giveCountSuccess;
     public String giveCountDeny;

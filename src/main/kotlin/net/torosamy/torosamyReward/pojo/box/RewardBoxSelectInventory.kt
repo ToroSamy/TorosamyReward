@@ -70,7 +70,7 @@ class RewardBoxSelectInventory : MenuHolder {
             return
         }
 
-        val message = ConfigUtil.langConfig.selectAmountError
+        val message = ConfigUtil.langConfig.invalidSelectAmount
             .replace("%right_amount%", rewardBox.counts.toString())
             .replace("%error_amount%", selectItems.size.toString())
 

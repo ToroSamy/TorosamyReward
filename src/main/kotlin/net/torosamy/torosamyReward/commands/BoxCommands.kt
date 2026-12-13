@@ -48,7 +48,7 @@ class BoxCommands {
         }
 
         if (amount < 1) {
-            commandSender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.amountError))
+            commandSender.sendMessage(MessageUtil.component(MessageUtil.invalidAmount()))
             return
         }
 

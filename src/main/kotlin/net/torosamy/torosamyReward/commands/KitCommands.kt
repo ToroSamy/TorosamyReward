@@ -51,7 +51,7 @@ class KitCommands {
         }
 
         if (amount < 1) {
-            commandSender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.amountError))
+            commandSender.sendMessage(MessageUtil.component(MessageUtil.invalidAmount()))
             return
         }
 
@@ -64,14 +64,14 @@ class KitCommands {
     }
 
 
-    @Command(value = "kit <kit>")
+    @Command(value = "kit claim <kit>")
     @Permission("torosamyreward.claim")
     @CommandDescription("领取礼包")
     fun claim(player: Player, @Argument(value = "kit", suggestions = "kit") kitName: String)  {
         claim(player, player, kitName)
     }
 
-    @Command(value = "kit <kit> <player>")
+    @Command(value = "kit claim <kit> <player>")
     @Permission("torosamyreward.admin")
     @CommandDescription("领取礼包")
     fun claim(commandSender: CommandSender, @Argument("player")player: Player, @Argument(value = "kit", suggestions = "kit") kitName: String)  {
