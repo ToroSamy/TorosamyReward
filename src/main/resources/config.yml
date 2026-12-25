@@ -23,8 +23,7 @@ first-join:
     # 欢迎关键词，包含这些就可以获得奖励
     keys:
       - 欢迎
-time-command:
-  enabled: true
+
 
 reward-box-select-items:
   display: "&a点击结束选择"

@@ -27,7 +27,6 @@ class TorosamyReward : JavaPlugin() {
         CommandUtil.registerCommand()
         ListenerUtil.registerListener()
 
-        RewardAPI.loadTimeCommands()
         RewardAPI.loadRewardBoxes()
         RewardAPI.loadRewardKits()
 

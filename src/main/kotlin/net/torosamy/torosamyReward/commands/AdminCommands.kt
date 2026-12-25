@@ -19,7 +19,6 @@ class AdminCommands {
     fun reloadConfig(sender: CommandSender) {
         ConfigUtil.reloadConfig()
 
-        RewardAPI.loadTimeCommands()
         RewardAPI.loadRewardBoxes()
         RewardAPI.loadRewardKits()
         loadCropsActionReward()

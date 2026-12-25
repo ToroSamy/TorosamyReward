@@ -14,8 +14,6 @@ import org.bukkit.entity.Player
 import java.io.File
 
 object RewardAPI {
-    private val timeCommands = HashMap<String, TimeCommand>()
-
     private val oreActionRewards = HashMap<String, ActionReward>()
     
     private val cropsActionRewards = HashMap<String, ActionReward>()
@@ -90,41 +88,6 @@ object RewardAPI {
         }
     }
 
-
-    fun loadTimeCommands() {
-        timeCommands.values.forEach{
-            it.cancel()
-        }
-        
-        timeCommands.clear()
-        
-        TorosamyCoreAPI.getConfigs(TorosamyReward.getInstance(), listOf("time-command")).values.forEach{config->
-            config.getKeys(false).forEach {
-                val section = config.getConfigurationSection(it) ?: return@forEach
-
-                timeCommands[it] = TimeCommand(section, it)
-            }
-        }
-        Bukkit.getConsoleSender().sendMessage(MessageUtil.component(ConfigUtil.langConfig.loadTimeCommandMessage.replace("%amount%", timeCommands.size.toString())))
-    }
-
-    fun cancelTimeCommands() {
-        timeCommands.values.forEach {
-            it.cancel()
-        }
-    }
-
-    fun startTimeCommands(player: Player) {
-        timeCommands.values.forEach{
-            it.start(player)
-        }
-    }
-
-    fun cancelTimeCommands(player: Player) {
-        timeCommands.values.forEach{
-            it.cancel(player.name)
-        }
-    }
 
     fun getOreActionReward(name: String): ActionReward? {
         return oreActionRewards[name]

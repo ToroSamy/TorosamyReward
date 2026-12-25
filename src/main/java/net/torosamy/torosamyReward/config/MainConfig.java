@@ -24,10 +24,4 @@ public class MainConfig implements IConfigManage {
             public List<String> keys;
         }
     }
-
-
-    public TimeCommand timeCommand = new TimeCommand();
-    public class TimeCommand implements IConfigManage {
-        public Boolean enabled;
-    }
 }
