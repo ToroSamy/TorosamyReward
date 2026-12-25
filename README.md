@@ -1,12 +1,11 @@
 # TorosamyReward
 
-奖励管理插件：首次进服奖励、欢迎新玩家奖励、在线定时奖励、自选箱、礼包，以及击杀 / 挖矿 / 收获奖励，全部通过 TorosamyCore 脚本执行。
+奖励管理插件：首次进服奖励、欢迎新玩家奖励、自选箱、礼包，以及击杀 / 挖矿 / 收获奖励，全部通过 TorosamyCore 脚本执行。
 
 ## 功能特性
 
 - **首次进服奖励**：新玩家第一次进服时执行一组脚本（`first-join.actions`）。
 - **欢迎新玩家奖励**：新玩家进服后的设定时间内，其他玩家在聊天中说出包含关键词的话即可获得奖励。
-- **在线定时奖励**：`time-command/*.yml` 中每个键是一个定时指令组，按 `seconds` 周期循环执行。
 - **自选箱**：`reward-box/*.yml` 定义奖池与可选件数，玩家打开界面后从奖池中选择固定件数，确认时扣除 1 次次数并执行所选奖励。
 - **礼包**：`reward-kit/*.yml` 定义礼包内容、领取脚本与失败脚本，`/kit <礼包>` 消耗 1 次次数领取。
 - **行为奖励**：`action-reward.yml` 支持按击杀实体、挖掘矿石、收获成熟作物发放奖励，可限定生效世界，也可用拒绝脚本做条件判断。
@@ -23,7 +22,7 @@
 ## 安装
 
 1. 将 TorosamyCore、PlaceholderAPI 与本插件放入 `plugins/` 并启动服务端。
-2. 插件会生成 `plugins/TorosamyReward/` 下的 `config.yml`、`lang.yml`、`action-reward.yml`，以及 `reward-box/`、`reward-kit/`、`time-command/` 三个目录及示例文件。
+2. 插件会生成 `plugins/TorosamyReward/` 下的 `config.yml`、`lang.yml`、`action-reward.yml`，以及 `reward-box/`、`reward-kit/` 三个目录及示例文件。
 3. 按需修改配置文件，执行 `/reward reload` 生效。
 
 ## 指令
@@ -66,7 +65,6 @@
 | `action-reward.yml` | 击杀 / 挖矿 / 收获奖励 |
 | `reward-box/*.yml` | 自选箱定义 |
 | `reward-kit/*.yml` | 礼包定义 |
-| `time-command/*.yml` | 在线定时指令组 |
 
 ### config.yml
 
@@ -200,29 +198,6 @@ entity:
 - `crops` 只对成熟作物生效；`ore` 对手持精准采集时跳过；`entity` 在实体被玩家击杀时触发。
 - `enable-world` 为空列表时不会触发，必须显式写出允许的世界名。
 
-### 在线定时奖励 `time-command/*.yml`
-
-文件中的每个顶层键是一个定时指令组：
-
-```yaml
-daily-online-reward:
-  seconds: 600
-  commands:
-    - "[console] eco give %player_name% 100 true false"
-  denyCommands:
-    permission:
-      - "[message] &c你没有在线奖励权限"
-  holders:
-    index: 1
-```
-
-| 字段 | 说明 |
-| --- | --- |
-| `seconds` | 每隔多少秒执行一次，小于 1 时不会执行 |
-| `commands` | 周期执行的脚本 |
-| `denyCommands` | 条件脚本失败时的 deny 脚本集合 |
-| `holders` | 脚本占位符映射 |
-
 ## 常见问题
 
 **Q：自选箱文件改了却没有加载？**
@@ -236,9 +211,6 @@ daily-online-reward:
 
 **Q：欢迎奖励没有触发？**
 确认 `first-join.enabled` 与 `welcome-reward.enabled` 都为 `true`，且其他玩家的聊天内容包含 `keys` 中任意关键词；只有新玩家进服后的 `time` 秒内有效。
-
-**Q：定时奖励没有执行？**
-确认 `time-command.enabled: true`，且对应文件的 `seconds` 大于 0，玩家在线且拥有脚本条件要求的权限。
 
 ## 开源协议
 
