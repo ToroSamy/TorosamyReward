@@ -7,7 +7,6 @@ public class LangConfig implements IConfigManage {
     public String viewTitle;
     public String boxNotFound;
     public String kitNotFound;
-    public String loadTimeCommandMessage;
     public String loadKitMessage;
     public String loadBoxMessage;
     public String invalidSelectAmount;

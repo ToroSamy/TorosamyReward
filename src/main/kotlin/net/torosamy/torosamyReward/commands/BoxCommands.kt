@@ -53,11 +53,23 @@ class BoxCommands {
         }
 
         if (!box.addCounts(target, amount, force)) {
-            commandSender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.giveCountDeny.replace("%player_name%", target.name)))
+            val message = ConfigUtil.langConfig.giveCountDeny
+                .replace("%player_name%", target.name)
+                .replace("%reward%", boxName)
+                .replace("%amount%", amount.toString())
+                .replace("%now_amount%", box.getCounts(target.name).toString())
+
+            commandSender.sendMessage(MessageUtil.component(message))
             return
         }
 
-        commandSender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.giveCountSuccess.replace("%player_name%", target.name)))
+        val message = ConfigUtil.langConfig.giveCountSuccess
+            .replace("%player_name%", target.name)
+            .replace("%reward%", boxName)
+            .replace("%amount%", amount.toString())
+            .replace("%now_amount%", box.getCounts(target.name).toString())
+
+        commandSender.sendMessage(MessageUtil.component(message))
     }
 
     @Suggestions("box")

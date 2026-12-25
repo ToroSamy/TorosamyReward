@@ -56,11 +56,22 @@ class KitCommands {
         }
 
         if (!kit.addCounts(target, amount, force)) {
-            commandSender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.giveCountDeny.replace("%player_name%", target.name)))
+            val message = ConfigUtil.langConfig.giveCountDeny
+                .replace("%player_name%", target.name)
+                .replace("%reward%", kitName)
+                .replace("%amount%", amount.toString())
+                .replace("%now_amount%", kit.getCounts(target.name).toString())
+            commandSender.sendMessage(MessageUtil.component(message))
             return
         }
 
-        commandSender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.giveCountSuccess.replace("%player_name%", target.name)))
+        val message = ConfigUtil.langConfig.giveCountSuccess
+            .replace("%player_name%", target.name)
+            .replace("%reward%", kitName)
+            .replace("%amount%", amount.toString())
+            .replace("%now_amount%", kit.getCounts(target.name).toString())
+
+        commandSender.sendMessage(MessageUtil.component(message))
     }
 
 

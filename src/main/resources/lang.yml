@@ -6,8 +6,8 @@ box-not-found: '&b[服务器娘]&c未查询到对应的自选箱'
 kit-not-found: '&b[服务器娘]&c未查询到对应的礼包'
 
 open-count-insufficient: '&b[服务器娘]&c没有足够的打开次数.'
-give-count-success: '&b[服务器娘]&a成功给予玩家 &e%player_name%&a 打开次数'
-give-count-deny: '&b[服务器娘]&c拒绝给予玩家 &e%player_name%&c 打开次数'
+give-count-success: '&b[服务器娘]&a成功给予玩家 &e%player_name%&a 奖励项目 &e%reward%&a 共 &e%amount%&a 次，当前已有 &e%now_amount%&a 次'
+give-count-deny: '&b[服务器娘]&c拒绝给予玩家 &e%player_name%&c 奖励项目 &e%reward%&c 共 &e%amount%&c 次，当前已有 &e%now_amount%&c 次'
 invalid-select-amount: '&b[服务器娘]&c这个箱子要求选 &e%right_amount%&c 个奖励, 但只选了 &e%error_amount%&c 个奖励'
 
 load-time-command-message: '&b[服务器娘]&a成功加载 &e%amount%&a 个定时指令组'
